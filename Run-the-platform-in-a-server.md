@@ -76,3 +76,32 @@ npm start
 ```
 
 The web app can now be accessed from any browser, at the port 3000 of the server. Everything will be running and connected to PayPal.
+
+
+## Running the platform in the main net
+The previous considerations are for running the platform in the PayPal sandbox (for testing and prototyping).
+
+The process for running a live application in the main net are similar, but the calls have to be done to the main API, instead if the sandbox one.
+
+### Setup
+In the [PayPal developer's dashboard](https://developer.paypal.com/developer/applications) create REST API Live app linked to your account. This app will have a certain `client-id` and a `secret`. Use those to generate an access token:
+```
+curl -v https://api-m.paypal.com/v1/oauth2/token \
+   -H "Accept: application/json" \
+   -H "Accept-Language: en_US" \
+   -u "<client-id>:<secret>" \
+   -d "grant_type=client_credentials"
+```
+
+The next steps are the same as in the sandbox case.
+
+Once everything is done as described in the previous section, `src/server.js` has to be modified to connect to the actual API instead of the sandbox one. The lines 33 and 82 make calls to the sandbox API. Delete "sandbox" from the url so the calls are made to the actual API:
+```
+33     request.post('https://api-m.paypal.com/v2/checkout/orders', {
+
+82     request.post('https://api-m.paypal.com/v2/checkout/orders/' + OrderID + '/capture', {
+``` 
+
+Once everything is set up, the application can be run.
+
+The steps are the same as in the Sandbox example.
