@@ -55,7 +55,6 @@ In `src/App.js` the lines 31 and 45 contain references to the server, which is s
 31     return fetch('http://<server-ip>:9000/my-server/create-order?amount='+amount, {
 
 45     return fetch('http://<server-ip>:9000/my-server/capture-order/' + data.orderID, {
-
 ```
 
 Once everything is set up, the application can be run.
