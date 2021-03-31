@@ -48,6 +48,16 @@ cp serverConfig.json.example serverConfig.json
 nano serverConfig.json
 ```
 
+Lastly, the code in the repository is configured to work locally, so there is one more thing that has to be changed.
+
+In `src/App.js` the lines 31 and 45 contain references to the server, which is supposed to be running in `localhost:9000`. Change `localhost` to the IP of yor server.
+```
+31     return fetch('http://<server-ip>:9000/my-server/create-order?amount='+amount, {
+
+45     return fetch('http://<server-ip>:9000/my-server/capture-order/' + data.orderID, {
+
+```
+
 Once everything is set up, the application can be run.
 
 
